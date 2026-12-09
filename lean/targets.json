@@ -9,5 +9,35 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-120633-EE18-CohenRiderRiehlWangHuIndexTwoDOWCount",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $n\\ge 3$, let $a_{n,2}$ be the number of leximin double occurrence words of size $n$ whose pattern recurrence index is exactly two. Prove that\n\n$$a_{n,2}=\\frac{7}{3}n^3-6n^2-\\frac{7}{3}n+10.$$",
+          "title": "Cohen-Rider, Riehl and Wang Hu’s Conjecture 6.1 on index-two double occurrence words",
+          "value": "The conjecture gives an exact count of relabeling classes at pattern recurrence index two. It quantifies how often two repeat or return reductions are both sufficient and necessary."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge 3$，记 $a_{n,2}$ 为大小为 $n$、模式复现指数恰为二的字典序最小双出现词的个数。证明\n\n$$a_{n,2}=\\frac{7}{3}n^3-6n^2-\\frac{7}{3}n+10.$$",
+          "title": "Cohen-Rider、Riehl 与 Wang Hu 的猜想 6.1（模式复现指数恰为二的双出现词）",
+          "value": "这个猜想精确计数模式复现指数为二的重标号等价类，量化了恰好需要两次重复或回返约简的情形。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Tristan Cohen-Rider",
+          "Manda Riehl",
+          "Kaelin Wang Hu"
+        ],
+        "locator": "arXiv:2612.00880v1, §6, Conjecture 6.1, equation (2), p. 15.",
+        "path": "README.md",
+        "prior_credit": "Cohen-Rider, Riehl and Wang Hu pose the conjecture in §6, report exhaustive counts for sizes 3 through 9, and give an insertion argument bounding the number of construction descriptions by a cubic order. The fixed TrureTuring dossier records a formal proof based on counting templates of maximal paired intervals.",
+        "revision": "13bf12ea0a6968225386d63d76ee2aa7af746a24",
+        "sha256": "9b4d175428d8e417f8cad3aa7843ce66516f60284c617863b0513b4b1a7be883"
+      },
+      "state": "preparing",
+      "target_digest": "6b2ecc9074f3862b8db1900172b5b8c5434648ccb994ddd7ac9e09d3d7a66877"
+    }
+  }
 }
