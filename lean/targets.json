@@ -24,6 +24,30 @@
           "value": "这个猜想精确计数模式复现指数为二的重标号等价类，量化了恰好需要两次重复或回返约简的情形。"
         }
       },
+      "review": {
+        "boundary_cases": "Size three is included. The empty word has index zero, a successful one-step reduction has index one, and a nonempty two-step witness with no one-step reduction has index two.",
+        "correspondence": {
+          "conclusion": "The cardinality of the qualifying representatives equals the cubic count with the signs and coefficients of equation Two.",
+          "correspondence": "First-occurrence normalization and the two-step and one-step conditions identify the counted subtype. Clearing the denominator gives the Lean equality with both lower-degree terms moved to the left.",
+          "definitions": "Section Two defines size by distinct letters and defines repeat and return reductions and the minimum length. Section Four, subsection One, supplies the canonical representative.",
+          "hypotheses": "The bound on the size is inclusive. The words use positive labels, have two occurrences of each present label and have pattern recurrence index exactly two.",
+          "reviewer": "site-review-5j8sFVDv0y6eWQqNstB9W1d1I6rGP2hzs6996OL7Ez0",
+          "scope": "The proof direction is the complete conjecture for index two. Section Seven asks separately about larger fixed indices and normalized mean asymptotics.",
+          "source_statement": "Section Six states Conjecture Six point One and gives the cubic equality in equation Two for the full range of sizes starting at three."
+        },
+        "dependencies": "The source definitions are in Sections Two and Four. The frozen statement uses Mathlib list operations and natural cardinality. The Trureturing theorem appears separately as prior-solution credit.",
+        "domains": "The bound gives the same size domain over the naturals as over the integers. First-occurrence normalization forces exactly the positive labels from one to the size.",
+        "evidence": {
+          "audit_sha256": "0033ec55b638572a2600a7246b7147414e1802d2dc0bab0ad4f4f69b7534f76d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "10ba88a6b8649207fbc81267aaf72ec81615440daa8aaaa98c570f4ad95bafd4"
+        },
+        "nonvacuity": "At size three the count reported in the paper is twelve. The word one, one, two, three, two, three is a canonical example. Deleting the ones leaves a repeated block and the whole word is neither a single repeat nor a single return.",
+        "preparer": "site-publication-13bf12ea0a6968225386d63d76ee2aa7af746a24",
+        "reviewer": "site-review-5j8sFVDv0y6eWQqNstB9W1d1I6rGP2hzs6996OL7Ez0",
+        "source_sha256": "9b4d175428d8e417f8cad3aa7843ce66516f60284c617863b0513b4b1a7be883",
+        "target_digest": "6b2ecc9074f3862b8db1900172b5b8c5434648ccb994ddd7ac9e09d3d7a66877"
+      },
       "source": {
         "authors": [
           "Tristan Cohen-Rider",
@@ -36,7 +60,7 @@
         "revision": "13bf12ea0a6968225386d63d76ee2aa7af746a24",
         "sha256": "9b4d175428d8e417f8cad3aa7843ce66516f60284c617863b0513b4b1a7be883"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6b2ecc9074f3862b8db1900172b5b8c5434648ccb994ddd7ac9e09d3d7a66877"
     }
   }

@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A double occurrence word is a finite word over the positive integers in which every symbol that appears occurs exactly twice.",
+      "id": "multiplicity",
+      "lean_fragment": "def CohenRiderIndexTwo.OccursTwice (w : List ℕ) : Prop :=\n  ∀ a ∈ w, w.count a = 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Its size is the number of distinct symbols. Two words are equivalent if they differ by a relabeling of symbols. The leximin word is the lexicographically least word in its equivalence class. Its symbols, in order of first appearance, are $1,\\ldots,n$.",
+      "id": "size-and-leximin",
+      "lean_fragment": "  w.eraseDups = List.range' 1 n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a nonempty word $a$, one reduction replaces a factorization $uavaz$ or $uava^{\\mathrm{rev}}z$ by $uvz$, where $a^{\\mathrm{rev}}$ is $a$ read in reverse order and $u,v,z$ may be empty.",
+      "id": "repeat-and-return",
+      "lean_fragment": "  ∃ u a v b z : List ℕ,\n    a ≠ [] ∧ (b = a ∨ b = a.reverse) ∧\n      w = u ++ a ++ v ++ b ++ z ∧ w' = u ++ v ++ z",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The pattern recurrence index is the minimum number of reductions to reach the empty word.",
+      "id": "exact-index",
+      "lean_fragment": "  (∃ v, CohenRiderIndexTwo.Reduces w v ∧ CohenRiderIndexTwo.Reduces v []) ∧\n    ¬ CohenRiderIndexTwo.Reduces w []",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every integer $n\\ge 3$, let $a_{n,2}$ be the number of leximin double occurrence words of size $n$ whose pattern recurrence index is exactly two.",
+      "id": "size-domain",
+      "lean_fragment": "  ∀ n : ℕ, 3 ≤ n →\n    3 * Nat.card {w : List ℕ // CohenRiderIndexTwo.OccursTwice w ∧\n      CohenRiderIndexTwo.Leximin n w ∧ CohenRiderIndexTwo.IndexTwo w}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$a_{n,2}=\\frac{7}{3}n^3-6n^2-\\frac{7}{3}n+10.$$",
+      "id": "cubic-count",
+      "lean_fragment": "    3 * Nat.card {w : List ℕ // CohenRiderIndexTwo.OccursTwice w ∧\n      CohenRiderIndexTwo.Leximin n w ∧ CohenRiderIndexTwo.IndexTwo w} +\n      18 * n ^ 2 + 7 * n = 7 * n ^ 3 + 30",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-13bf12ea0a6968225386d63d76ee2aa7af746a24",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement asserts the exact cubic count at every size from three onward. It counts one canonical representative per class and describes exact index two by the existence of two reduction steps and the impossibility of one.",
+      "credit": "Tristan Cohen-Rider, Manda Riehl and Kaelin Wang Hu posed Conjecture Six point One and reported exhaustive counts for sizes three through nine. Trureturing later gave a formal proof of the full conjecture by counting templates of maximal paired intervals.",
+      "motivation": "The authors found a cubic pattern in their exhaustive counts for small sizes. The conjecture asks how many relabeling classes of double occurrence words require exactly two repeat or return reductions to reach the empty word.",
+      "statement": "For every integer $n\\ge 3$, let $a_{n,2}$ be the number of leximin double occurrence words of size $n$ whose pattern recurrence index is exactly two. Prove that\n\n$$a_{n,2}=\\frac{7}{3}n^3-6n^2-\\frac{7}{3}n+10.$$",
+      "title": "Cohen-Rider, Riehl and Wang Hu’s Conjecture 6.1 on index-two double occurrence words"
+    },
+    "zh": {
+      "contribution": "形式化命题断言对每个从三起的大小都成立的精确三次计数。每个等价类只计入一个字典序最小代表，并用可两步约简且无法一步约简表示指数恰为二。",
+      "credit": "Tristan Cohen-Rider、Manda Riehl 与 Kaelin Wang Hu 提出了猜想六点一，并报告大小三至九的穷举计数。Trureturing 后来通过计数极大配对区间的模板给出完整猜想的形式化证明。",
+      "motivation": "作者从小规模的穷举结果中观察到三次规律。猜想要求计数恰好需要两次重复或回返约简才能到达空词的双出现词重标号等价类。",
+      "statement": "对每个整数 $n\\ge 3$，记 $a_{n,2}$ 为大小为 $n$、模式复现指数恰为二的字典序最小双出现词的个数。证明\n\n$$a_{n,2}=\\frac{7}{3}n^3-6n^2-\\frac{7}{3}n+10.$$",
+      "title": "Cohen-Rider、Riehl 与 Wang Hu 的猜想 6.1（模式复现指数恰为二的双出现词）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-120633-EE18-CohenRiderRiehlWangHuIndexTwoDOWCount",
+  "review_scope": {
+    "boundary_cases": "Size three is included. The empty word has index zero, a successful one-step reduction has index one, and a nonempty two-step witness with no one-step reduction has index two.",
+    "correspondence": {
+      "conclusion": "The cardinality of the qualifying representatives equals the cubic count with the signs and coefficients of equation Two.",
+      "correspondence": "First-occurrence normalization and the two-step and one-step conditions identify the counted subtype. Clearing the denominator gives the Lean equality with both lower-degree terms moved to the left.",
+      "definitions": "Section Two defines size by distinct letters and defines repeat and return reductions and the minimum length. Section Four, subsection One, supplies the canonical representative.",
+      "hypotheses": "The bound on the size is inclusive. The words use positive labels, have two occurrences of each present label and have pattern recurrence index exactly two.",
+      "reviewer": "site-review-5j8sFVDv0y6eWQqNstB9W1d1I6rGP2hzs6996OL7Ez0",
+      "scope": "The proof direction is the complete conjecture for index two. Section Seven asks separately about larger fixed indices and normalized mean asymptotics.",
+      "source_statement": "Section Six states Conjecture Six point One and gives the cubic equality in equation Two for the full range of sizes starting at three."
+    },
+    "dependencies": "The source definitions are in Sections Two and Four. The frozen statement uses Mathlib list operations and natural cardinality. The Trureturing theorem appears separately as prior-solution credit.",
+    "domains": "The bound gives the same size domain over the naturals as over the integers. First-occurrence normalization forces exactly the positive labels from one to the size.",
+    "nonvacuity": "At size three the count reported in the paper is twelve. The word one, one, two, three, two, three is a canonical example. Deleting the ones leaves a repeated block and the whole word is neither a single repeat nor a single return.",
+    "preparer": "site-publication-13bf12ea0a6968225386d63d76ee2aa7af746a24",
+    "reviewer": "site-review-5j8sFVDv0y6eWQqNstB9W1d1I6rGP2hzs6996OL7Ez0",
+    "source_sha256": "9b4d175428d8e417f8cad3aa7843ce66516f60284c617863b0513b4b1a7be883",
+    "target_digest": "6b2ecc9074f3862b8db1900172b5b8c5434648ccb994ddd7ac9e09d3d7a66877"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Tristan Cohen-Rider",
+      "Manda Riehl",
+      "Kaelin Wang Hu"
+    ],
+    "locator": "arXiv:2612.00880v1, §6, Conjecture 6.1, equation (2), p. 15.",
+    "path": "README.md",
+    "prior_credit": "Cohen-Rider, Riehl and Wang Hu pose the conjecture in §6, report exhaustive counts for sizes 3 through 9, and give an insertion argument bounding the number of construction descriptions by a cubic order. The fixed TrureTuring dossier records a formal proof based on counting templates of maximal paired intervals.",
+    "revision": "13bf12ea0a6968225386d63d76ee2aa7af746a24",
+    "sha256": "9b4d175428d8e417f8cad3aa7843ce66516f60284c617863b0513b4b1a7be883"
+  },
+  "source_digest": "9b4d175428d8e417f8cad3aa7843ce66516f60284c617863b0513b4b1a7be883",
+  "sources": {
+    "README.md": {
+      "sha256": "9b4d175428d8e417f8cad3aa7843ce66516f60284c617863b0513b4b1a7be883"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.SetTheory.Cardinal.Finite\n\n/-- Each symbol that appears in the word has exactly two occurrences. -/\ndef CohenRiderIndexTwo.OccursTwice (w : List ℕ) : Prop :=\n  ∀ a ∈ w, w.count a = 2\n\n/-- The labels in order of first occurrence are 1, 2, …, n. -/\ndef CohenRiderIndexTwo.Leximin (n : ℕ) (w : List ℕ) : Prop :=\n  w.eraseDups = List.range' 1 n\n\n/-- A repeat or return reduction deletes two disjoint nonempty contiguous blocks. -/\ndef CohenRiderIndexTwo.Reduces (w w' : List ℕ) : Prop :=\n  ∃ u a v b z : List ℕ,\n    a ≠ [] ∧ (b = a ∨ b = a.reverse) ∧\n      w = u ++ a ++ v ++ b ++ z ∧ w' = u ++ v ++ z\n\n/-- There is a two-step reduction to the empty word and there is no one-step reduction. -/\ndef CohenRiderIndexTwo.IndexTwo (w : List ℕ) : Prop :=\n  (∃ v, CohenRiderIndexTwo.Reduces w v ∧ CohenRiderIndexTwo.Reduces v []) ∧\n    ¬ CohenRiderIndexTwo.Reduces w []\n\n/-- Cohen-Rider, Riehl and Wang Hu, arXiv:2612.00880v1, Conjecture 6.1, equation (2). -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 3 ≤ n →\n    3 * Nat.card {w : List ℕ // CohenRiderIndexTwo.OccursTwice w ∧\n      CohenRiderIndexTwo.Leximin n w ∧ CohenRiderIndexTwo.IndexTwo w} +\n      18 * n ^ 2 + 7 * n = 7 * n ^ 3 + 30\n",
+    "state": "preparing",
+    "target_digest": "6b2ecc9074f3862b8db1900172b5b8c5434648ccb994ddd7ac9e09d3d7a66877"
+  },
+  "target_id": "proposition"
+}
