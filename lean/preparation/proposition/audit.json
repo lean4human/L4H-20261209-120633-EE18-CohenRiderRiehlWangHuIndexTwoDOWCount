@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty list satisfies multiplicity by itself. The size bound and the index requirement exclude it from the counted set.",
+      "clause": "multiplicity",
+      "conclusion": "Every occurring label has count exactly two, so a representative with the designated size has twice that many positions.",
+      "definitions": "List membership tests actual occurrence, and count measures occurrences of that label across the list.",
+      "dependencies": "The definition uses list membership and count. Size and the positive alphabet follow using the separate first-occurrence clause.",
+      "hypotheses": "The word is finite. The simultaneous first-occurrence condition restricts the used natural labels to positive integers.",
+      "nonvacuity": "The list one, one, two, three, two, three has exactly two occurrences of each of its three labels.",
+      "quantifiers": "For each word, the multiplicity quantifier runs over each label that occurs in that word.",
+      "scope_and_credit": "The multiplicity and size conventions come from Section Two of the original Cohen-Rider, Riehl and Wang Hu paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The labels include both one and the size. Used labels cannot be zero, skip a rank, or exceed the size.",
+      "clause": "size-and-leximin",
+      "conclusion": "The condition gives exactly the designated number of distinct labels, all positive, and picks one representative in each relabeling class.",
+      "definitions": "Removing duplicates in order keeps each first occurrence. The resulting list must equal the range starting at one, with length equal to the size.",
+      "dependencies": "Relabeling preserves equality, reversal and repeat or return deletions. The definition uses first-occurrence order from list duplicate removal.",
+      "hypotheses": "The paper compares classes under relabeling. First-occurrence normalization selects their least positive-integer representatives.",
+      "nonvacuity": "The size-three word one, one, two, three, two, three has its first occurrences in the order one, two, three.",
+      "quantifiers": "For each fixed size and candidate word, the entire ordered list of first occurrences is compared with the successive labels.",
+      "scope_and_credit": "Section Four, subsection One, sets the leximin convention. Section Two defines size through distinct labels.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Adjacent deleted blocks and deletions at either endpoint are allowed. A singleton block can satisfy both orientations without changing the step.",
+      "clause": "repeat-and-return",
+      "conclusion": "The output concatenates the surviving pieces in their given order. On a double occurrence word the deletion removes both copies of each deleted label.",
+      "definitions": "A repeat uses identical blocks, and a return uses the reverse as the second block. Concatenation places the blocks in disjoint contiguous slots.",
+      "dependencies": "The relation depends on list append and reversal and uses arbitrary legal reductions from the source definition.",
+      "hypotheses": "The first deleted block is nonempty. The second, being equal or reversed, is also nonempty. The prefix, middle and suffix may each be empty.",
+      "nonvacuity": "The paper gives examples of both orientations. In the size-three witness, removing the two adjacent ones is one allowed step.",
+      "quantifiers": "One step existentially chooses five lists giving the full factorization and the surviving concatenation.",
+      "scope_and_credit": "Section Two gives the repeat and return factorizations and the resulting deletion relation, distinct from the maximal-reduction theorem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a nonempty input, zero steps cannot reach the empty word. A one-step repeat or return is excluded even if an alternate route has two steps.",
+      "clause": "exact-index",
+      "conclusion": "Two witnessed steps give an upper bound of two. The existence of the first step excludes zero, and the direct-reduction condition excludes one.",
+      "definitions": "The pattern recurrence index is the minimum number of allowed reductions to obtain the empty word. The frozen predicate isolates the minimum length two.",
+      "dependencies": "The one-step relation and preservation of double occurrence under deletion supply the step semantics. No maximality constraint is imposed.",
+      "hypotheses": "Each step uses a nonempty deleted block pair and starts from a double occurrence word or a remainder of one.",
+      "nonvacuity": "The example one, one, two, three, two, three reduces by deleting the ones and then the two copies of the block two, three. Its halves are neither equal nor reverses.",
+      "quantifiers": "The target supplies one intermediate word for two witnessed steps and rules out every possible direct reduction to the empty word.",
+      "scope_and_credit": "Definition Two point One gives the minimum-length interpretation. Conjecture Six point One selects its value two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The least allowed value is three. The equation carries no obligations at size zero, one or two.",
+      "clause": "size-domain",
+      "conclusion": "The cardinality counts every qualifying canonical word at each allowed size, including sizes beyond the exhaustive computations.",
+      "definitions": "Size means the number of distinct labels. The natural quantified size with the stated lower bound is the same range as the original integer size.",
+      "dependencies": "A fixed allowed size gives a finite alphabet and a fixed length twice the size, so the subtype has finite cardinality.",
+      "hypotheses": "Three conditions enter the subtype together: multiplicity two, canonical size and exact recurrence index two.",
+      "nonvacuity": "The authors report twelve words at the first allowed size. The bound allows arbitrarily large sizes.",
+      "quantifiers": "The implication quantifies over every natural size with the inclusive lower bound of three.",
+      "scope_and_credit": "The quantification comes from the statement of Conjecture Six point One in Section Six.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At size three the cubic gives twelve. Clearing the positive denominator preserves equality without a natural-subtraction or truncating-quotient ambiguity in the target.",
+      "clause": "cubic-count",
+      "conclusion": "After multiplying by three, the frozen equality gives seven times the cube plus thirty on the right and adds eighteen times the square and seven times the size to three times the count on the left.",
+      "definitions": "The count is the natural cardinality of the qualifying subtype. The target expresses the rational-coefficient cubic as a cleared natural-number equality.",
+      "dependencies": "The equality is equivalent in the rational numbers after dividing by three. The frozen target imports list and cardinality foundations.",
+      "hypotheses": "The count uses the positive-label canonical representatives at exact index two under the stated size bound.",
+      "nonvacuity": "The value twelve agrees with the source at the inclusive boundary. The observed counts for sizes three through nine illustrate the universal conjecture.",
+      "quantifiers": "The equality is required separately at every integer size at least three, with the same four coefficients throughout.",
+      "scope_and_credit": "Equation Two is the full original conjecture of Cohen-Rider, Riehl and Wang Hu. The fixed later Trureturing declaration proves it in the affirmative direction.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "10ba88a6b8649207fbc81267aaf72ec81615440daa8aaaa98c570f4ad95bafd4",
+  "repository": "lean4human/L4H-20261209-120633-EE18-CohenRiderRiehlWangHuIndexTwoDOWCount",
+  "reviewer_operation": "site-review-5j8sFVDv0y6eWQqNstB9W1d1I6rGP2hzs6996OL7Ez0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript includes the complete Conjecture Six point One with its inclusive size range and all terms of equation Two. The supporting definitions of multiplicity, size, canonical representative, allowable deletions and exact minimum length are present in the target and individually anchored. The equality and its positive direction match the original count.",
+  "source_digest": "9b4d175428d8e417f8cad3aa7843ce66516f60284c617863b0513b4b1a7be883",
+  "target_id": "proposition"
+}
